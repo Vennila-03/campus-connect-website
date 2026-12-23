@@ -1,0 +1,142 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #100c2b, #29205c, #17132f);
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+.back-btn {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 38px 32px;
+  border-radius: 22px;
+  background: white;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.login-logo {
+  color: #7251d8;
+}
+
+.login-card h1 {
+  color: #29205c;
+  margin: 12px 0 8px;
+}
+
+.login-card > p {
+  color: #777;
+  font-size: 14px;
+}
+
+.role-options {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.role {
+  flex: 1;
+  padding: 15px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: white;
+  color: #555;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.role.active {
+  border: 2px solid #7251d8;
+  background: #f2efff;
+  color: #7251d8;
+}
+
+.login-card h2 {
+  color: #29205c;
+  margin-bottom: 8px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+
+.login-card input:focus {
+  border-color: #7251d8;
+}
+
+.submit-login {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 9px;
+  background: #7251d8;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-login:hover {
+  background: #5938bd;
+}
+
+.switch-auth {
+  margin-top: 22px;
+  color: #666;
+  font-size: 14px;
+}
+
+.switch-auth button {
+  margin-left: 6px;
+  color: #7251d8;
+  background: none;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 20px;
+  }
+
+  .back-btn {
+    top: 15px;
+    left: 15px;
+  }
+}

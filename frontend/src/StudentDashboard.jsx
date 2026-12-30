@@ -23,6 +23,8 @@ import {
 import { useNavigate } from "react-router-dom";
 import "./StudentDashboard.css";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function StudentDashboard() {
   const navigate = useNavigate();
 
@@ -79,7 +81,7 @@ const [aiLoading, setAiLoading] = useState(false);
   const fetchEvents = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/events"
+        `${API_URL}/api/events`
       );
 
       const data = await response.json();
@@ -98,7 +100,7 @@ const [aiLoading, setAiLoading] = useState(false);
   const fetchRegistrations = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/events/my-registrations",
+        `${API_URL}/api/events/my-registrations`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -122,7 +124,7 @@ const fetchReminders = async () => {
     setLoadingReminders(true);
 
     const response = await fetch(
-      "http://localhost:5000/api/reminders",
+      	`${API_URL}/api/reminders`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -171,7 +173,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/events/register",
+        	`${API_URL}/api/events/register`,
         {
           method: "POST",
           headers: {
@@ -227,7 +229,7 @@ useEffect(() => {
   if (!token) return;
 
   try {
-    const response = await fetch("http://localhost:5000/api/ai/history", {
+    const response = await fetch(	`${API_URL}/api/ai/history`, {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -266,7 +268,7 @@ useEffect(() => {
   setAiLoading(true);
 
   try {
-   const response = await fetch("http://localhost:5000/api/ai/chat", {
+   const response = await fetch(`${API_URL}/api/ai/chat`, {
   method: "POST",
   headers: {
     "Content-Type": "application/json",

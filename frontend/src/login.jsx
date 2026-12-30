@@ -4,6 +4,8 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import { GraduationCap, Building2, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import "./Login.css";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Login() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -51,7 +53,7 @@ function Login() {
       setMessage("Sending OTP...");
 
       const response = await fetch(
-        "http://localhost:5000/api/otp/send-otp",
+        `${API_URL}/api/otp/send-otp`,
         {
           method: "POST",
           headers: {
@@ -105,7 +107,7 @@ function Login() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/otp/verify-otp",
+          	`${API_URL}/api/otp/verify-otp`,
           {
             method: "POST",
             headers: {
@@ -138,7 +140,7 @@ function Login() {
 
       // LOGIN
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        `${API_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {

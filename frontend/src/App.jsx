@@ -30,7 +30,7 @@ function App() {
     const fetchMemberCounts = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/stats/member-count"
+         `${import.meta.env.VITE_API_URL}/api/stats/member-count`
         );
 
         if (!response.ok) {

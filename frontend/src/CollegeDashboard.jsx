@@ -15,6 +15,8 @@ import {
 import { useNavigate } from "react-router-dom";
 import "./CollegeDashboard.css";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function CollegeDashboard() {
   const navigate = useNavigate();
 
@@ -77,7 +79,7 @@ function CollegeDashboard() {
   const loadEvents = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/events"
+        	`${API_URL}/api/events`
       );
 
       const data = await response.json();
@@ -98,7 +100,7 @@ function CollegeDashboard() {
       const token = localStorage.getItem("campusconnect_token");
 
       const response = await fetch(
-        "http://localhost:5000/api/events/participants",
+        `${API_URL}/api/events/participants`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -209,7 +211,7 @@ function CollegeDashboard() {
       const token = localStorage.getItem("campusconnect_token");
 
       const response = await fetch(
-        "http://localhost:5000/api/events",
+        `${API_URL}/api/events`,
         {
           method: "POST",
           headers: {
@@ -271,7 +273,7 @@ function CollegeDashboard() {
       const token = localStorage.getItem("campusconnect_token");
 
       const response = await fetch(
-        `http://localhost:5000/api/events/${editingEventId}`,
+        `${API_URL}/api/events/${editingEventId}`,
         {
           method: "PUT",
           headers: {
